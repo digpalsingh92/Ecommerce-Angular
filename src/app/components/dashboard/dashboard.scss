@@ -1,0 +1,122 @@
+// Variables
+$bg-color: #1a1a1a;
+$card-bg: #252525;
+$accent-color: #007bff;
+$text-light: #fff;
+$text-dim: #aaa;
+$border-color: rgba(255, 255, 255, 0.1);
+
+.dashboard-container {
+  min-height: calc(100vh - 60px);
+  background-color: $bg-color;
+  padding: 40px 20px;
+}
+
+.dashboard-card {
+  max-width: 1200px;
+  margin: 0 auto;
+  background-color: $card-bg;
+  border-radius: 12px;
+  padding: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+
+  h1 {
+    color: $text-light;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+  }
+
+  .subtitle {
+    color: $text-dim;
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+  }
+}
+
+.user-info {
+  background-color: lighten($card-bg, 3%);
+  border: 1px solid $border-color;
+  border-radius: 8px;
+  padding: 30px;
+  margin-bottom: 40px;
+
+  h2 {
+    color: $text-light;
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    border-bottom: 2px solid $accent-color;
+    padding-bottom: 10px;
+  }
+
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid $border-color;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .label {
+      color: $text-dim;
+      font-weight: 600;
+    }
+
+    .value {
+      color: $text-light;
+    }
+  }
+}
+
+.features {
+  h2 {
+    color: $text-light;
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+    border-bottom: 2px solid $accent-color;
+    padding-bottom: 10px;
+  }
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.feature-card {
+  background-color: lighten($card-bg, 3%);
+  border: 1px solid $border-color;
+  border-radius: 8px;
+  padding: 25px;
+  text-align: center;
+  transition: all 0.3s ease;
+
+  &:hover {
+    border-color: $accent-color;
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba($accent-color, 0.3);
+  }
+
+  h3 {
+    color: $text-light;
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+  }
+
+  p {
+    color: $text-dim;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-card {
+    padding: 20px;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+}

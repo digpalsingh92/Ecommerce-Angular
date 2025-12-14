@@ -1,0 +1,141 @@
+<div class="layout-container">
+  <aside class="sidebar-card">
+    <div class="sidebar-header">
+      <h3>Categories</h3>
+    </div>
+    <ul class="category-list">
+      <li [class.active]="selectedCategory === ''" (click)="onCategorySelect('')">All Products</li>
+
+      <li
+        [class.active]="selectedCategory === 'electronics'"
+        (click)="onCategorySelect('electronics')"
+      >
+        Electronics
+      </li>
+      <li [class.active]="selectedCategory === 'clothing'" (click)="onCategorySelect('clothing')">
+        Clothing
+      </li>
+      <li [class.active]="selectedCategory === 'furniture'" (click)="onCategorySelect('furniture')">
+        Furniture
+      </li>
+      <li [class.active]="selectedCategory === 'books'" (click)="onCategorySelect('books')">
+        Books
+      </li>
+      <li [class.active]="selectedCategory === 'sports'" (click)="onCategorySelect('sports')">
+        Sports
+      </li>
+      <li [class.active]="selectedCategory === 'beauty'" (click)="onCategorySelect('beauty')">
+        Beauty
+      </li>
+    </ul>
+  </aside>
+
+  <main class="main-card">
+    <div class="products-header">
+      <div>
+        <h1>Our Products</h1>
+        <p>Discover our amazing collection</p>
+      </div>
+      <div class="header-meta" *ngIf="totalProducts">{{ totalProducts }} Items Found</div>
+    </div>
+
+    <div *ngIf="loading$ | async" class="loading-container">
+      <div class="spinner"></div>
+      <p>Loading products...</p>
+    </div>
+
+    <div *ngIf="error$ | async as error" class="error-container">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+        />
+      </svg>
+      <h3>Error Loading Products</h3>
+      <p>{{ error }}</p>
+      <button (click)="loadProducts()" class="retry-btn">Try Again</button>
+    </div>
+
+    <div *ngIf="!(loading$ | async) && !(error$ | async)" class="products-content">
+      <div class="products-grid">
+        <div *ngFor="let product of products$ | async" class="product-card">
+          <div class="product-image">
+            <img
+              [src]="
+                product.images && product.images.length > 0
+                  ? product.images[0]
+                  : 'assets/placeholder.jpg'
+              "
+              [alt]="product.title"
+              (error)="$event.target.src = 'assets/placeholder.jpg'"
+            />
+            <div class="product-badge" *ngIf="product.stock < 10 && product.stock > 0">
+              Low Stock
+            </div>
+            <div class="product-badge product-badge--out" *ngIf="product.stock === 0">
+              Out of Stock
+            </div>
+          </div>
+
+          <div class="product-info">
+            <div class="product-category">{{ product.category }}</div>
+            <h3 class="product-title">{{ product.title }}</h3>
+            <p class="product-description">{{ product.description }}</p>
+
+            <div class="product-footer">
+              <div class="product-price">
+                <span class="currency">$</span>
+                <span class="amount">{{ product.price }}</span>
+              </div>
+              <button class="add-to-cart-btn" [disabled]="product.stock === 0">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
+                  />
+                </svg>
+                Add
+              </button>
+            </div>
+            <div class="product-stock">Stock: {{ product.stock }}</div>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="(products$ | async)?.length === 0" class="no-products">
+        <h3>No Products in this category</h3>
+      </div>
+    </div>
+
+    <div class="pagination-container" *ngIf="!(loading$ | async) && !(error$ | async)">
+      <span class="page-info"> Page {{ currentPage }} of {{ totalPages }} </span>
+
+      <div class="pagination-buttons">
+        <button
+          class="page-btn"
+          [disabled]="currentPage === 1"
+          (click)="onPageChange(currentPage - 1)"
+        >
+          Previous
+        </button>
+
+        <button
+          class="page-btn"
+          [disabled]="currentPage === totalPages"
+          (click)="onPageChange(currentPage + 1)"
+        >
+          Next
+        </button>
+      </div>
+    </div>
+  </main>
+</div>

@@ -1,0 +1,163 @@
+// Variables (Matching your Navbar)
+$bg-color: #1a1a1a;
+$text-color: #b3b3b3; // Slightly grey for text
+$heading-color: #fff;
+$accent-color: #007bff;
+$border-color: rgba(255, 255, 255, 0.1);
+
+* {
+  box-sizing: border-box;
+}
+
+.footer {
+  background-color: $bg-color;
+  color: $text-color;
+  padding: 60px 0 0 0;
+  font-family: 'Arial', sans-serif;
+  margin-top: auto; // Ensures footer sits at bottom if page content is short
+
+  &__content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    gap: 30px;
+  }
+
+  &__section {
+    flex: 1;
+    min-width: 250px; // Ensures columns wrap on small screens
+    margin-bottom: 20px;
+  }
+
+  // --- Typography ---
+  &__logo {
+    color: $heading-color;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    font-weight: bold;
+  }
+
+  &__title {
+    color: $heading-color;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+  }
+
+  &__text {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 15px;
+  }
+
+  // --- Links List ---
+  &__list {
+    list-style: none;
+    padding: 0;
+  }
+
+  &__link {
+    color: $text-color;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: $accent-color;
+      padding-left: 5px; // Subtle shift effect
+    }
+  }
+
+  // --- Social Icons ---
+  &__socials {
+    display: flex;
+    gap: 15px;
+  }
+
+  &__social-link {
+    color: $heading-color;
+    text-decoration: none;
+    font-size: 0.9rem;
+    border: 1px solid $border-color;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: all 0.3s;
+
+    &:hover {
+      background-color: $accent-color;
+      border-color: $accent-color;
+      color: white;
+    }
+  }
+
+  // --- Newsletter Form ---
+  &__form {
+    display: flex;
+    gap: 10px;
+  }
+
+  &__input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid $border-color;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: white;
+    border-radius: 4px;
+    outline: none;
+
+    &:focus {
+      border-color: $accent-color;
+    }
+  }
+
+  &__button {
+    padding: 10px 15px;
+    background-color: $accent-color;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.3s;
+
+    &:hover {
+      background-color: darken($accent-color, 10%);
+    }
+  }
+
+  // --- Bottom Bar ---
+  &__bottom {
+    background-color: darken($bg-color, 5%); // Slightly darker than main footer
+    padding: 20px;
+    text-align: center;
+    margin-top: 40px;
+    border-top: 1px solid $border-color;
+    font-size: 0.85rem;
+    
+    p {
+      margin: 0;
+    }
+  }
+
+  // --- Mobile Responsiveness ---
+  @media (max-width: 768px) {
+    &__content {
+      flex-direction: column;
+    }
+
+    &__section {
+      border-bottom: 1px solid $border-color;
+      padding-bottom: 20px;
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+  }
+}

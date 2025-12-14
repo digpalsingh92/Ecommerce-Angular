@@ -1,0 +1,217 @@
+// Variables - Light Theme
+$bg-color: #ffffff;
+$card-bg: #ffffff;
+$accent-color: #007bff;
+$text-light: #111827;
+$text-dim: #6b7280;
+$border-color: #e5e7eb;
+
+.home-container {
+  background-color: $bg-color;
+  min-height: 100vh;
+  color: $text-light;
+  padding-bottom: 50px;
+}
+
+// --- 1. Hero Section ---
+.hero {
+  height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(rgba(240,242,245,0.9), rgba(249,250,251,0.95)),
+              url('https://via.placeholder.com/1920x600'); 
+  background-size: cover;
+  background-position: center;
+
+  &__content {
+    max-width: 800px;
+    padding: 20px;
+  }
+
+  &__title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    line-height: 1.2;
+    color: $text-light;
+
+    .highlight {
+      color: $accent-color;
+    }
+  }
+
+  &__subtitle {
+    font-size: 1.2rem;
+    color: $text-dim;
+    margin-bottom: 30px;
+  }
+
+  &__btn {
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    background-color: $accent-color;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+
+    &:hover {
+      background-color: darken($accent-color, 10%);
+      transform: translateY(-3px);
+      box-shadow: 0 4px 12px rgba($accent-color, 0.3);
+    }
+  }
+}
+
+// --- 2. Info Strip ---
+.info-strip {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 50px 20px;
+  background-color: #f9fafb;
+  flex-wrap: wrap;
+
+  .info-card {
+    background: $card-bg;
+    padding: 30px;
+    border-radius: 8px;
+    text-align: center;
+    width: 300px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    border: 1px solid $border-color;
+    transition: transform 0.3s, box-shadow 0.3s;
+    
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    i {
+      font-size: 2rem;
+      color: $accent-color;
+      margin-bottom: 15px;
+    }
+
+    h3 {
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+      color: $text-light;
+    }
+
+    p {
+      color: $text-dim;
+      font-size: 0.9rem;
+    }
+  }
+}
+
+// --- 3. Featured Products ---
+.featured {
+  padding: 60px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  .section-title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 40px;
+    position: relative;
+    color: $text-light;
+    
+    &::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background-color: $accent-color;
+      margin: 10px auto 0;
+    }
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+  }
+
+  .product-card {
+    background-color: $card-bg;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border: 1px solid $border-color;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+
+    &:hover {
+      transform: translateY(-5px);
+      border-color: $accent-color;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    &__image {
+      height: 200px;
+      width: 100%;
+      background-color: #f3f4f6;
+      
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    &__details {
+      padding: 20px;
+      text-align: center;
+
+      h3 {
+        font-size: 1.1rem;
+        margin-bottom: 10px;
+        color: $text-light;
+      }
+
+      .price {
+        color: $accent-color;
+        font-weight: bold;
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+      }
+
+      .add-btn {
+        width: 100%;
+        padding: 10px;
+        background-color: transparent;
+        border: 1px solid $border-color;
+        color: $text-light;
+        cursor: pointer;
+        transition: all 0.3s;
+        border-radius: 4px;
+
+        &:hover {
+          background-color: $accent-color;
+          border-color: $accent-color;
+          color: white;
+        }
+      }
+    }
+  }
+}
+
+// --- Mobile Tweaks ---
+@media (max-width: 768px) {
+  .hero__title {
+    font-size: 2.5rem;
+  }
+  
+  .info-strip {
+    gap: 15px;
+  }
+
+  .info-card {
+    width: 100%;
+  }
+}

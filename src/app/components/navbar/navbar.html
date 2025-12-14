@@ -1,0 +1,92 @@
+<nav class="navbar">
+  <div class="navbar__logo">
+    <a routerLink="/">Digpal Singh</a>
+  </div>
+
+  <input type="checkbox" id="nav-toggle" class="navbar__checkbox" />
+  <label for="nav-toggle" class="navbar__toggle">
+    <span class="navbar__icon"></span>
+  </label>
+
+  <ul class="navbar__menu">
+    <li class="navbar__item">
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="navbar__link"
+        >Home</a
+      >
+    </li>
+    <li class="navbar__item">
+      <a routerLink="/about" routerLinkActive="active" class="navbar__link">About</a>
+    </li>
+    <li class="navbar__item">
+      <a routerLink="/products" routerLinkActive="active" class="navbar__link">Products</a>
+    </li>
+    <li class="navbar__item">
+      <a routerLink="/contact-us" routerLinkActive="active" class="navbar__link">Contact</a>
+    </li>
+
+    <!-- Show login/signup for guests -->
+    <li class="navbar__item navbar__item--right" *ngIf="!(isAuthenticated$ | async)">
+      <button routerLink="/login" class="navbar__button navbar__button--login">Login</button>
+      <button routerLink="/signup" class="navbar__button navbar__button--signup">Signup</button>
+    </li>
+
+    <!-- Show cart and user icons for authenticated users -->
+    <li
+      class="navbar__item navbar__item--right navbar__item--icons"
+      *ngIf="isAuthenticated$ | async"
+    >
+      <a routerLink="/cart" class="navbar__icon-link" title="Shopping Cart">
+        <svg
+          class="navbar__svg-icon"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
+          />
+        </svg>
+        <span class="navbar__icon-label">Cart</span>
+      </a>
+      <div class="navbar__user-dropdown">
+        <button class="navbar__user-button" (click)="toggleDropdown()">
+          <svg
+            class="navbar__svg-icon"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+            />
+          </svg>
+          <span class="navbar__icon-label">Account</span>
+        </button>
+        <div class="navbar__dropdown-menu" [class.navbar__dropdown-menu--active]="dropdownOpen">
+          <div class="navbar__dropdown-header">
+            <strong>{{ getUser()?.fullName || 'User' }}</strong>
+            <small>{{ getUser()?.email }}</small>
+          </div>
+          <a routerLink="/profile" class="navbar__dropdown-item">Profile</a>
+          <a routerLink="/orders" class="navbar__dropdown-item">My Orders</a>
+          <div class="navbar__dropdown-divider"></div>
+          <button (click)="logout()" class="navbar__dropdown-item navbar__dropdown-item--logout">
+            Logout
+          </button>
+        </div>
+      </div>
+    </li>
+  </ul>
+</nav>

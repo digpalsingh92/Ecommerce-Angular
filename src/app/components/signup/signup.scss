@@ -1,0 +1,163 @@
+// Variables
+$bg-color: #1a1a1a;
+$card-bg: #252525;
+$accent-color: #007bff;
+$text-light: #fff;
+$text-dim: #aaa;
+$input-bg: #333;
+$error-color: #e74c3c; // Red for errors
+
+.auth-container {
+  min-height: calc(100vh - 60px); // Subtract Navbar height
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $bg-color;
+  padding: 20px;
+}
+
+.auth-card {
+  background-color: $card-bg;
+  width: 100%;
+  max-width: 400px;
+  padding: 40px;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  text-align: center;
+  border: 1px solid transparent;
+  transition: border-color 0.3s;
+
+  &:hover {
+    border-color: rgba($accent-color, 0.2);
+  }
+
+  h2 {
+    color: $text-light;
+    margin-bottom: 10px;
+    font-size: 2rem;
+  }
+
+  p {
+    color: $text-dim;
+    margin-bottom: 30px;
+    font-size: 0.9rem;
+  }
+}
+
+.form-group {
+  margin-bottom: 20px;
+  text-align: left;
+
+  label {
+    display: block;
+    color: $text-light;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  input {
+    width: 100%;
+    padding: 12px 15px;
+    background-color: $input-bg;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    color: $text-light;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s;
+
+    &::placeholder {
+      color: lighten($input-bg, 20%);
+    }
+
+    &:focus {
+      border-color: $accent-color;
+      background-color: lighten($input-bg, 2%);
+    }
+
+    // --- Validation State (Added) ---
+    // If the input has the .invalid class (added by Angular)
+    &.invalid {
+      border-color: $error-color;
+      background-color: rgba($error-color, 0.05); // Subtle red tint
+      
+      &:focus {
+        border-color: lighten($error-color, 10%);
+        box-shadow: 0 0 0 2px rgba($error-color, 0.2);
+      }
+    }
+  }
+}
+
+// --- Error Message Text (Added) ---
+.error-msg {
+  color: $error-color;
+  font-size: 0.85rem;
+  margin-top: 6px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  
+  // Slide down and fade in animation
+  animation: slideDown 0.3s ease-out forwards;
+}
+
+.auth-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: $accent-color;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.1s;
+  margin-top: 10px;
+
+  &:hover {
+    background-color: darken($accent-color, 10%);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  // --- Disabled State (Added) ---
+  &:disabled {
+    background-color: lighten($card-bg, 10%); 
+    color: $text-dim;
+    cursor: not-allowed;
+    opacity: 0.7;
+    pointer-events: none; 
+  }
+}
+
+.auth-footer {
+  margin-top: 20px;
+  color: $text-dim;
+  font-size: 0.9rem;
+
+  a {
+    color: $accent-color;
+    text-decoration: none;
+    font-weight: bold;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

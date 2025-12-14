@@ -1,0 +1,401 @@
+// Variables - Light Theme
+$primary-color: #333;
+$accent-color: #007bff; // Blue
+$text-color-dark: #333;
+$text-color-light: #fff;
+$bg-color: #ffffff;
+$height: 60px;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: $bg-color;
+  padding: 0 20px;
+  height: $height;
+  position: relative;
+  font-family: 'Arial', sans-serif;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  border-bottom: 1px solid #e5e7eb;
+
+  &__logo {
+    a {
+      color: $text-color-dark;
+      text-decoration: none;
+      font-size: 1.5rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+  }
+
+  &__menu {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+    width: 100%; // Ensure menu takes available space for alignment
+    justify-content: flex-end; // align items to right if needed
+    margin-left: 40px; // spacing from logo
+  }
+
+  // Helper to push the Auth buttons to the far right
+  &__item--right {
+    margin-left: auto; 
+    display: flex;
+    gap: 15px;
+    align-items: center;
+  }
+
+  &__link {
+    color: $text-color-dark;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    padding: 8px 12px;
+    border-radius: 4px;
+
+    &:hover, &.active {
+      background-color: #f3f4f6;
+      color: $accent-color;
+    }
+  }
+
+
+  // --- Button Styles ---
+  &__button {
+    padding: 8px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    border: 2px solid $accent-color;
+    font-family: inherit;
+
+    &--login {
+      background-color: transparent;
+      color: $text-color-light;
+      
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+    }
+
+    &--signup {
+      background-color: $accent-color;
+      color: #fff;
+
+      &:hover {
+        background-color: darken($accent-color, 10%);
+        border-color: darken($accent-color, 10%);
+      }
+    }
+
+
+    &--logout {
+      background-color: transparent;
+      color: #dc3545;
+      border-color: #dc3545;
+
+      &:hover {
+        background-color: rgba(#dc3545, 0.1);
+      }
+    }
+  }
+
+  &__user {
+    color: $text-color-light;
+    font-size: 0.95rem;
+    margin-right: 10px;
+  }
+
+  // Icon styles for cart and user
+  &__item--icons {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+
+  &__icon-link {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: $text-color-dark;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: #f3f4f6;
+      color: $accent-color;
+    }
+  }
+
+  &__svg-icon {
+    width: 24px;
+    height: 24px;
+    stroke-width: 2;
+  }
+
+  &__icon-label {
+    font-size: 0.9rem;
+    font-weight: 500;
+
+    @media (max-width: 992px) {
+      display: none;
+    }
+  }
+
+  // User dropdown
+  &__user-dropdown {
+    position: relative;
+  }
+
+  &__user-button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    border: none;
+    color: $text-color-dark;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+
+    &:hover {
+      background-color: #f3f4f6;
+      color: $accent-color;
+    }
+  }
+
+
+  &__dropdown-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    min-width: 220px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    z-index: 100;
+
+    &--active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+  }
+
+  &__dropdown-header {
+    padding: 15px;
+    border-bottom: 1px solid #e5e7eb;
+    
+    strong {
+      display: block;
+      color: $text-color-dark;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    small {
+      display: block;
+      color: #6b7280;
+      font-size: 0.8rem;
+    }
+  }
+
+  &__dropdown-item {
+    display: block;
+    width: 100%;
+    padding: 12px 15px;
+    color: $text-color-dark;
+    text-decoration: none;
+    text-align: left;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-family: inherit;
+    font-size: 0.9rem;
+
+    &:hover {
+      background-color: #f3f4f6;
+    }
+
+    &--logout {
+      color: #dc3545;
+      border-top: 1px solid #e5e7eb;
+
+      &:hover {
+        background-color: rgba(#dc3545, 0.1);
+      }
+    }
+  }
+
+  &__dropdown-divider {
+    height: 1px;
+    background-color: #e5e7eb;
+    margin: 5px 0;
+  }
+
+
+  // Hide checkbox logic
+  &__checkbox,
+  &__toggle {
+    display: none;
+  }
+
+  // --- Mobile Responsive Styles ---
+  @media (max-width: 768px) {
+    &__menu {
+      position: absolute;
+      top: $height;
+      left: 0;
+      width: 100%;
+      background-color: #ffffff;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      margin-left: 0;
+      gap: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease-out; // Smooth slide
+      z-index: 10;
+      box-shadow: 0 5px 5px rgba(0,0,0,0.1);
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    &__item {
+      width: 100%;
+      text-align: center;
+    }
+
+    // Reset the "right align" logic for mobile
+    &__item--right {
+      margin-left: 0;
+      flex-direction: column;
+      padding: 15px;
+      gap: 10px;
+    }
+
+    // Mobile styles for icon-based navigation
+    &__item--icons {
+      flex-direction: row;
+      justify-content: center;
+      width: 100%;
+      padding: 15px;
+      gap: 15px;
+    }
+
+    &__icon-link {
+      flex: 1;
+      justify-content: center;
+    }
+
+    &__icon-label {
+      display: inline; // Show labels on mobile
+    }
+
+    &__user-dropdown {
+      flex: 1;
+    }
+
+    &__user-button {
+      width: 100%;
+      justify-content: center;
+    }
+
+    &__dropdown-menu {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      right: auto;
+      width: calc(100% - 40px);
+      max-width: 320px;
+
+      &--active {
+        transform: translateX(-50%) translateY(0);
+      }
+    }
+
+    &__link {
+      display: block;
+      padding: 15px;
+      border-bottom: 1px solid #e5e7eb;
+      
+      &:hover {
+        background-color: #f3f4f6;
+      }
+    }
+
+    &__button {
+      width: 100%; // Full width buttons on mobile
+      display: block;
+      padding: 10px;
+    }
+
+
+    &__toggle {
+      display: block;
+      cursor: pointer;
+      position: absolute;
+      right: 20px;
+      
+      .navbar__icon {
+        display: block;
+        width: 25px;
+        height: 3px;
+        background: $text-color-light;
+        position: relative;
+        transition: background 0.2s;
+
+        &::before, &::after {
+          content: '';
+          position: absolute;
+          width: 100%;
+          height: 100%;
+          background: $text-color-light;
+          transition: all 0.3s;
+        }
+
+        &::before { top: -8px; }
+        &::after { top: 8px; }
+      }
+    }
+
+    &__checkbox:checked {
+      ~ .navbar__menu {
+        // Increased height to fit buttons
+        max-height: 500px; 
+      }
+
+      ~ .navbar__toggle .navbar__icon {
+        background: transparent;
+
+        &::before {
+          transform: rotate(45deg);
+          top: 0;
+        }
+
+        &::after {
+          transform: rotate(-45deg);
+          top: 0;
+        }
+      }
+    }
+  }
+}

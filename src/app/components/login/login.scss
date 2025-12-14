@@ -1,0 +1,140 @@
+// Variables
+$bg-color: #1a1a1a;
+$card-bg: #252525;
+$accent-color: #007bff;
+$text-light: #fff;
+$text-dim: #aaa;
+$input-bg: #333;
+$error-color: #dc3545;
+
+.auth-container {
+  min-height: calc(100vh - 60px); // Subtract Navbar height
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $bg-color;
+  padding: 20px;
+}
+
+.auth-card {
+  background-color: $card-bg;
+  width: 100%;
+  max-width: 400px;
+  padding: 40px;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  text-align: center;
+  border: 1px solid transparent;
+  transition: border-color 0.3s;
+
+  &:hover {
+    border-color: rgba($accent-color, 0.2);
+  }
+
+  h2 {
+    color: $text-light;
+    margin-bottom: 10px;
+    font-size: 2rem;
+  }
+
+  p {
+    color: $text-dim;
+    margin-bottom: 30px;
+    font-size: 0.9rem;
+  }
+}
+
+.error-message {
+  background-color: rgba($error-color, 0.1);
+  border: 1px solid $error-color;
+  color: $error-color;
+  padding: 12px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.form-group {
+  margin-bottom: 20px;
+  text-align: left;
+
+  label {
+    display: block;
+    color: $text-light;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  input {
+    width: 100%;
+    padding: 12px 15px;
+    background-color: $input-bg;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    color: $text-light;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s;
+
+    &::placeholder {
+      color: lighten($input-bg, 20%);
+    }
+
+    &:focus {
+      border-color: $accent-color;
+      background-color: lighten($input-bg, 2%);
+    }
+
+    &.invalid {
+      border-color: $error-color;
+    }
+  }
+
+  .validation-error {
+    color: $error-color;
+    font-size: 0.85rem;
+    margin-top: 5px;
+    display: block;
+  }
+}
+
+.auth-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: $accent-color;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+  margin-top: 10px;
+
+  &:hover:not(:disabled) {
+    background-color: darken($accent-color, 10%);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.auth-footer {
+  margin-top: 20px;
+  color: $text-dim;
+  font-size: 0.9rem;
+
+  a {
+    color: $accent-color;
+    text-decoration: none;
+    font-weight: bold;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

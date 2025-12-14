@@ -1,0 +1,77 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <h2>Create Account</h2>
+    <p>Join us to get the best deals</p>
+
+    <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="fullName">Full Name</label>
+        <input
+          type="text"
+          id="fullName"
+          formControlName="fullName"
+          placeholder="John Doe"
+          [class.invalid]="f['fullName'].invalid && f['fullName'].touched"
+        />
+
+        <div *ngIf="f['fullName'].invalid && f['fullName'].touched" class="error-msg">
+          Name is required (min 3 chars).
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input
+          type="email"
+          id="email"
+          formControlName="email"
+          placeholder="Enter your email"
+          [class.invalid]="f['email'].invalid && f['email'].touched"
+        />
+
+        <div *ngIf="f['email'].invalid && f['email'].touched" class="error-msg">
+          Please enter a valid email.
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          formControlName="password"
+          placeholder="Create a password"
+          [class.invalid]="f['password'].invalid && f['password'].touched"
+        />
+
+        <div *ngIf="f['password'].invalid && f['password'].touched" class="error-msg">
+          Password must be at least 6 characters.
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input
+          type="password"
+          id="confirmPassword"
+          formControlName="confirmPassword"
+          placeholder="Confirm your password"
+          [class.invalid]="f['confirmPassword'].invalid && f['confirmPassword'].touched"
+        />
+
+        <div
+          *ngIf="f['confirmPassword'].hasError('passwordMismatch') && f['confirmPassword'].touched"
+          class="error-msg"
+        >
+          Passwords do not match.
+        </div>
+      </div>
+
+      <button type="submit" class="auth-btn">Sign Up</button>
+    </form>
+
+    <div class="auth-footer">
+      <p>Already have an account? <a routerLink="/login">Login</a></p>
+    </div>
+  </div>
+</div>
