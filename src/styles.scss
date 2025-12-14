@@ -1,11 +1,36 @@
-/* You can add global styles to this file, and also import other style files */
-*{
+:root {
+    --bg-color: #f9fafb;        
+    --text-color: #1f2937;
+    --text-secondary: #6b7280;     
+    --card-bg: #ffffff;       
+    --input-bg: #ffffff;
+    --border-color: #e5e7eb;    
+    --accent-color: #007bff;
+    --accent-hover: #0056b3;   
+    --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+html.dark-theme {
+    --bg-color: #1a1a1a;       
+    --text-color: #e5e7eb;
+    --text-secondary: #9ca3af;     
+    --card-bg: #252525;        
+    --input-bg: #333333;
+    --border-color: rgba(255, 255, 255, 0.1);
+    --accent-color: #4da3ff;
+    --accent-hover: #1e90ff;   
+    --shadow-color: rgba(0, 0, 0, 0.5);
+}
+
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
 body {
-    background-color: #f9fafb;
-    color: #1f2937;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    font-family: 'Arial', sans-serif; 
 }

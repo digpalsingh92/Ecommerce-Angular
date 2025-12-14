@@ -1,15 +1,7 @@
-// Variables - Light Theme
-$bg-color: #ffffff;
-$card-bg: #ffffff;
-$accent-color: #007bff;
-$text-light: #111827;
-$text-dim: #6b7280;
-$border-color: #e5e7eb;
-
 .home-container {
-  background-color: $bg-color;
+  background-color: var(--bg-color);
   min-height: 100vh;
-  color: $text-light;
+  color: var(--text-color);
   padding-bottom: 50px;
 }
 
@@ -25,6 +17,12 @@ $border-color: #e5e7eb;
   background-size: cover;
   background-position: center;
 
+  // Dark mode adjustments
+  html.dark-theme & {
+    background: linear-gradient(rgba(26,26,26,0.9), rgba(37,37,37,0.95)),
+                url('https://via.placeholder.com/1920x600');
+  }
+
   &__content {
     max-width: 800px;
     padding: 20px;
@@ -35,33 +33,33 @@ $border-color: #e5e7eb;
     font-weight: 800;
     margin-bottom: 20px;
     line-height: 1.2;
-    color: $text-light;
+    color: var(--text-color);
 
     .highlight {
-      color: $accent-color;
+      color: var(--accent-color);
     }
   }
 
   &__subtitle {
     font-size: 1.2rem;
-    color: $text-dim;
+    color: var(--text-secondary);
     margin-bottom: 30px;
   }
 
   &__btn {
     padding: 12px 30px;
     font-size: 1.1rem;
-    background-color: $accent-color;
+    background-color: var(--accent-color);
     color: white;
     border: none;
     border-radius: 50px;
     cursor: pointer;
-    transition: transform 0.2s, background 0.2s;
+    transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
 
     &:hover {
-      background-color: darken($accent-color, 10%);
+      background-color: var(--accent-hover);
       transform: translateY(-3px);
-      box-shadow: 0 4px 12px rgba($accent-color, 0.3);
+      box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
     }
   }
 }
@@ -72,17 +70,17 @@ $border-color: #e5e7eb;
   justify-content: center;
   gap: 30px;
   padding: 50px 20px;
-  background-color: #f9fafb;
+  background-color: var(--border-color);
   flex-wrap: wrap;
 
   .info-card {
-    background: $card-bg;
+    background: var(--card-bg);
     padding: 30px;
     border-radius: 8px;
     text-align: center;
     width: 300px;
     box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-    border: 1px solid $border-color;
+    border: 1px solid var(--border-color);
     transition: transform 0.3s, box-shadow 0.3s;
     
     &:hover {
@@ -92,18 +90,18 @@ $border-color: #e5e7eb;
 
     i {
       font-size: 2rem;
-      color: $accent-color;
+      color: var(--accent-color);
       margin-bottom: 15px;
     }
 
     h3 {
       margin-bottom: 10px;
       font-size: 1.2rem;
-      color: $text-light;
+      color: var(--text-color);
     }
 
     p {
-      color: $text-dim;
+      color: var(--text-secondary);
       font-size: 0.9rem;
     }
   }
@@ -120,14 +118,14 @@ $border-color: #e5e7eb;
     font-size: 2rem;
     margin-bottom: 40px;
     position: relative;
-    color: $text-light;
+    color: var(--text-color);
     
     &::after {
       content: '';
       display: block;
       width: 60px;
       height: 3px;
-      background-color: $accent-color;
+      background-color: var(--accent-color);
       margin: 10px auto 0;
     }
   }
@@ -139,23 +137,23 @@ $border-color: #e5e7eb;
   }
 
   .product-card {
-    background-color: $card-bg;
+    background-color: var(--card-bg);
     border-radius: 8px;
     overflow: hidden;
     transition: all 0.3s ease;
-    border: 1px solid $border-color;
+    border: 1px solid var(--border-color);
     box-shadow: 0 1px 3px rgba(0,0,0,0.1);
 
     &:hover {
       transform: translateY(-5px);
-      border-color: $accent-color;
+      border-color: var(--accent-color);
       box-shadow: 0 4px 12px rgba(0,0,0,0.15);
     }
 
     &__image {
       height: 200px;
       width: 100%;
-      background-color: #f3f4f6;
+      background-color: var(--border-color);
       
       img {
         width: 100%;
@@ -171,11 +169,11 @@ $border-color: #e5e7eb;
       h3 {
         font-size: 1.1rem;
         margin-bottom: 10px;
-        color: $text-light;
+        color: var(--text-color);
       }
 
       .price {
-        color: $accent-color;
+        color: var(--accent-color);
         font-weight: bold;
         font-size: 1.2rem;
         margin-bottom: 15px;
@@ -185,15 +183,15 @@ $border-color: #e5e7eb;
         width: 100%;
         padding: 10px;
         background-color: transparent;
-        border: 1px solid $border-color;
-        color: $text-light;
+        border: 1px solid var(--border-color);
+        color: var(--text-color);
         cursor: pointer;
         transition: all 0.3s;
         border-radius: 4px;
 
         &:hover {
-          background-color: $accent-color;
-          border-color: $accent-color;
+          background-color: var(--accent-color);
+          border-color: var(--accent-color);
           color: white;
         }
       }

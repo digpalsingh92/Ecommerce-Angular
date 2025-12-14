@@ -74,14 +74,61 @@
           </svg>
           <span class="navbar__icon-label">Account</span>
         </button>
+
         <div class="navbar__dropdown-menu" [class.navbar__dropdown-menu--active]="dropdownOpen">
           <div class="navbar__dropdown-header">
             <strong>{{ getUser()?.fullName || 'User' }}</strong>
             <small>{{ getUser()?.email }}</small>
           </div>
+
           <a routerLink="/profile" class="navbar__dropdown-item">Profile</a>
           <a routerLink="/orders" class="navbar__dropdown-item">My Orders</a>
+
+          <div
+            class="navbar__dropdown-item navbar__dropdown-item--toggle"
+            (click)="toggleTheme(); $event.stopPropagation()"
+          >
+            <span>Dark Mode</span>
+
+            <button
+              class="theme-toggle-mini"
+              [attr.data-theme]="isDarkMode() ? 'dark' : 'light'"
+              aria-label="Toggle Dark Mode"
+            >
+              <svg
+                class="sun-and-moon"
+                aria-hidden="true"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+              >
+                <mask class="moon" id="moon-mask">
+                  <rect x="0" y="0" width="100%" height="100%" fill="white" />
+                  <circle cx="24" cy="10" r="6" fill="black" />
+                </mask>
+                <circle
+                  class="sun"
+                  cx="12"
+                  cy="12"
+                  r="6"
+                  mask="url(#moon-mask)"
+                  fill="currentColor"
+                />
+                <g class="sun-beams" stroke="currentColor">
+                  <line x1="12" y1="1" x2="12" y2="3" />
+                  <line x1="12" y1="21" x2="12" y2="23" />
+                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                  <line x1="1" y1="12" x2="3" y2="12" />
+                  <line x1="21" y1="12" x2="23" y2="12" />
+                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                </g>
+              </svg>
+            </button>
+          </div>
           <div class="navbar__dropdown-divider"></div>
+
           <button (click)="logout()" class="navbar__dropdown-item navbar__dropdown-item--logout">
             Logout
           </button>

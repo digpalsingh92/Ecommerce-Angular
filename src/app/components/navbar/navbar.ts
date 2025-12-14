@@ -2,7 +2,7 @@ import { Component, HostListener } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { Auth } from '../../services/auth';
 import { CommonModule } from '@angular/common';
-
+import { ThemeService } from '../../services/theme';
 @Component({
   selector: 'app-navbar',
   imports: [RouterLink, RouterLinkActive, CommonModule],
@@ -12,9 +12,11 @@ import { CommonModule } from '@angular/common';
 export class Navbar {
   isAuthenticated$;
   dropdownOpen = false;
+  isDarkMode;
 
-  constructor(public authService: Auth) {
+  constructor(public authService: Auth, public themeService: ThemeService) {
     this.isAuthenticated$ = this.authService.isAuthenticated$;
+    this.isDarkMode = this.themeService.isDarkMode;
   }
 
   logout(): void {
@@ -28,6 +30,10 @@ export class Navbar {
 
   toggleDropdown(): void {
     this.dropdownOpen = !this.dropdownOpen;
+  }
+
+  toggleTheme() {
+    this.themeService.toggleTheme();
   }
 
   @HostListener('document:click', ['$event'])

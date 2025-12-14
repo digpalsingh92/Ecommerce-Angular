@@ -10,11 +10,12 @@ import {
   selectProductsError,
   selectProductsPagination
 } from '../../store/products/products.selectors';
+import { ProductsCard } from './products-card/products-card';
 
 @Component({
   selector: 'app-products',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, ProductsCard],
   templateUrl: './products.html',
   styleUrl: './products.scss',
 })

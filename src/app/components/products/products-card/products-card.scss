@@ -1,31 +1,23 @@
-// Variables
-$card-bg: #252525;
-$accent-color: #007bff;
-$text-light: #fff;
-$text-dim: #aaa;
-$border-radius: 8px;
-
+/* Product Card Component Styles */
 .card {
-  background-color: $card-bg;
-  border-radius: $border-radius;
+  background: var(--bg-color, white);
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 12px;
   overflow: hidden;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  border: 1px solid transparent;
+  transition: transform 0.2s, box-shadow 0.2s;
   display: flex;
   flex-direction: column;
-  height: 100%; // Fill height of grid cell
+  height: 100%;
 
   &:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
-    border-color: rgba($accent-color, 0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
   }
 
   &__image-container {
     position: relative;
-    width: 100%;
-    height: 220px;
-    background-color: #333;
+    height: 200px;
+    background: #f3f4f6;
     overflow: hidden;
   }
 
@@ -33,9 +25,8 @@ $border-radius: 8px;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.5s ease;
+    transition: transform 0.3s ease;
 
-    // Zoom effect on hover
     .card:hover & {
       transform: scale(1.05);
     }
@@ -45,66 +36,118 @@ $border-radius: 8px;
     position: absolute;
     top: 10px;
     right: 10px;
-    background-color: #e74c3c; // Red for sale
+    background: #f59e0b;
     color: white;
     font-size: 0.75rem;
+    font-weight: 700;
     padding: 4px 8px;
     border-radius: 4px;
-    font-weight: bold;
+    text-transform: uppercase;
+
+    &--low {
+      background: #f59e0b;
+    }
+
+    &--out {
+      background: #ef4444;
+    }
   }
 
   &__details {
-    padding: 20px;
+    padding: 16px;
     display: flex;
     flex-direction: column;
-    flex-grow: 1; // Pushes button to bottom if content varies
+    flex: 1;
+  }
+
+  &__category {
+    font-size: 0.75rem;
+    color: var(--text-secondary, #6b7280);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
   }
 
   &__title {
-    font-size: 1.1rem;
-    color: $text-light;
-    margin-bottom: 10px;
-    font-weight: 500;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-color, #1f2937);
+    margin: 0 0 8px 0;
+    line-height: 1.4;
+  }
+
+  &__description {
+    font-size: 0.875rem;
+    color: var(--text-secondary, #6b7280);
+    margin-bottom: 16px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  &__footer {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color, #e5e7eb);
   }
 
   &__price-row {
-    margin-bottom: 20px;
+    color: var(--text-color, #1f2937);
+    font-weight: 700;
+    font-size: 1.25rem;
     display: flex;
-    gap: 10px;
-    align-items: center;
+    align-items: flex-start;
+  }
+
+  &__currency {
+    font-size: 0.9em;
+    vertical-align: top;
+    margin-right: 2px;
   }
 
   &__price {
-    color: $accent-color;
-    font-weight: bold;
-    font-size: 1.2rem;
-  }
-
-  &__price--original {
-    color: $text-dim;
-    text-decoration: line-through;
-    font-size: 0.9rem;
+    line-height: 1;
   }
 
   &__btn {
-    margin-top: auto; // Ensures button sticks to bottom
-    width: 100%;
-    padding: 12px;
-    background-color: transparent;
-    border: 1px solid $text-dim;
-    color: $text-light;
-    border-radius: 4px;
-    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background-color: var(--accent-color, #2563eb);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
     font-weight: 600;
-    transition: all 0.3s;
-    text-transform: uppercase;
-    font-size: 0.85rem;
-    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-size: 0.875rem;
 
-    &:hover {
-      background-color: $accent-color;
-      border-color: $accent-color;
-      color: white;
+    svg {
+      width: 18px;
+      height: 18px;
     }
+
+    &:hover:not(:disabled) {
+      background-color: var(--accent-hover, #1d4ed8);
+    }
+
+    &:disabled {
+      background-color: var(--text-secondary, #6b7280);
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+  }
+
+  &__stock {
+    margin-top: 8px;
+    font-size: 0.75rem;
+    color: #9ca3af;
+    text-align: right;
   }
 }

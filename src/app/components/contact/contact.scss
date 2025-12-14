@@ -1,0 +1,196 @@
+.contact-container {
+  min-height: calc(100vh - 60px); // Full height minus navbar
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  padding: 40px 20px;
+  font-family: 'Arial', sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.contact-header {
+  text-align: center;
+  margin-bottom: 50px;
+
+  h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    font-weight: 800;
+  }
+
+  p {
+    color: var(--text-color);
+    opacity: 0.8;
+    font-size: 1.1rem;
+  }
+}
+
+.contact-wrapper {
+  display: flex;
+  max-width: 1000px;
+  margin: 0 auto;
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px var(--shadow-color);
+  border: 1px solid var(--border-color);
+
+  // Responsive: Stack on mobile
+  @media (max-width: 768px) {
+    flex-direction: column;
+  }
+}
+
+// --- Left Side: Info ---
+.contact-info {
+  flex: 1;
+  background-color: var(--accent-color); // Use brand color for this panel
+  color: #ffffff; // Keep text white on the colored panel regardless of theme
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  h3 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+  }
+
+  .info-text {
+    font-size: 0.95rem;
+    margin-bottom: 30px;
+    opacity: 0.9;
+    line-height: 1.5;
+  }
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 25px;
+  gap: 15px;
+
+  .icon-box {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    
+    svg {
+      width: 20px;
+      height: 20px;
+      stroke-width: 2;
+    }
+  }
+
+  h4 {
+    font-size: 1rem;
+    margin-bottom: 2px;
+  }
+
+  p {
+    font-size: 0.9rem;
+    opacity: 0.9;
+  }
+}
+
+.social-links {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+
+  .social-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: bold;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: white;
+      color: var(--accent-color);
+    }
+  }
+}
+
+// --- Right Side: Form ---
+.contact-form-container {
+  flex: 1.5;
+  padding: 40px;
+  background-color: var(--card-bg);
+}
+
+.contact-form {
+  .form-row {
+    display: flex;
+    gap: 20px;
+    
+    @media (max-width: 600px) {
+      flex-direction: column;
+      gap: 0;
+    }
+  }
+
+  .form-group {
+    width: 100%;
+    margin-bottom: 20px;
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: var(--text-color);
+      font-size: 0.9rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px 15px;
+      background-color: var(--input-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      color: var(--text-color);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      font-family: inherit;
+
+      &:focus {
+        border-color: var(--accent-color);
+        box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1); // subtle glow
+      }
+
+      &::placeholder {
+        color: #9ca3af; // generic grey
+      }
+    }
+  }
+
+  .submit-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 10px;
+
+    &:hover {
+      background-color: darken(#007bff, 10%); // Manual darken since sass var is css var
+      opacity: 0.9;
+    }
+  }
+}
